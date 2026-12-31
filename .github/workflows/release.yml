@@ -93,6 +93,10 @@ jobs:
           Pin: origin "production.repo.droidian.org"
           Pin-Priority: -1
 
+          Package: cutie-browser cutie-shell-config-hybris cutie-widget-playground qml6-module-termwidget
+          Pin: release n=sid
+          Pin-Priority: 600
+
           Package: *
           Pin: release n=sid
           Pin-Priority: -1
