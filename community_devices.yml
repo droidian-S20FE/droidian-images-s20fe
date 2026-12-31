@@ -8,7 +8,7 @@
 samsung_s20fe:
   type: rootfs
   arch: arm64
-  edition: [phosh]
+  edition: [phosh, cutie]
   variant: phone
   apilevel: 33
 

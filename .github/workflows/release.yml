@@ -64,6 +64,28 @@ jobs:
       - name: Checkout submodules
         run: git submodule update --init --recursive
 
+      - name: Add Droidian production repo (pinned) for Cutie
+        if: matrix.config.edition == 'cutie'
+        run: |
+          mkdir -p pre-overlay/etc/apt/sources.list.d pre-overlay/etc/apt/preferences.d
+          cat <<'EOF' > pre-overlay/etc/apt/sources.list.d/droidian-production.sources
+          Architectures: amd64 arm64 armhf
+          Components: main
+          Suites: trixie
+          Uris: https://production.repo.droidian.org/
+          Types: deb
+          Signed-By: /etc/apt/trusted.gpg.d/droidian.gpg
+          EOF
+          cat <<'EOF' > pre-overlay/etc/apt/preferences.d/99-cutie-production-pin
+          Package: *
+          Pin: origin "production.repo.droidian.org"
+          Pin-Priority: 100
+
+          Package: droidian-apt-config-cutie droidian-apt-config-cutie-staging cutie-archive-keyring
+          Pin: origin "production.repo.droidian.org"
+          Pin-Priority: 500
+          EOF
+
       - name: Create build dir
         run: mkdir -p /tmp/buildd-results
 
