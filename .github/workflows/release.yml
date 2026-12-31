@@ -67,7 +67,7 @@ jobs:
       - name: Add Droidian production repo (pinned) for Cutie
         if: matrix.config.edition == 'cutie'
         run: |
-          mkdir -p pre-overlay/etc/apt/sources.list.d pre-overlay/etc/apt/preferences.d
+          mkdir -p pre-overlay/etc/apt/sources.list.d pre-overlay/etc/apt/preferences.d pre-overlay/etc/apt/apt.conf.d
           cat <<'EOF' > pre-overlay/etc/apt/sources.list.d/droidian-production.sources
           Architectures: amd64 arm64 armhf
           Components: main
@@ -93,13 +93,16 @@ jobs:
           Pin: origin "production.repo.droidian.org"
           Pin-Priority: -1
 
-          Package: cutie-browser cutie-shell-config-hybris cutie-widget-playground qml6-module-termwidget
+          Package: cutie-browser cutie-widget-playground qml6-module-termwidget
           Pin: release n=sid
           Pin-Priority: 600
 
           Package: *
           Pin: release n=sid
           Pin-Priority: -1
+          EOF
+          cat <<'EOF' > pre-overlay/etc/apt/apt.conf.d/99-cutie-allow-downgrades
+          APT::Get::Allow-Downgrades "true";
           EOF
 
       - name: Create build dir
