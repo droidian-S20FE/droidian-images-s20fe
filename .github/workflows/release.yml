@@ -76,6 +76,14 @@ jobs:
           Types: deb
           Signed-By: /etc/apt/trusted.gpg.d/droidian.gpg
           EOF
+          cat <<'EOF' > pre-overlay/etc/apt/sources.list.d/cutie-trixie.sources
+          Architectures: amd64 arm64 armhf
+          Components: main
+          Suites: trixie
+          Uris: http://deb.cutie-shell.org/production/ http://deb.cutie-shell.org/staging/
+          Types: deb
+          Trusted: yes
+          EOF
           cat <<'EOF' > pre-overlay/etc/apt/preferences.d/05-cutie-production-pin
           Package: droidian-apt-config-cutie droidian-apt-config-cutie-staging cutie-archive-keyring
           Pin: origin "production.repo.droidian.org"
@@ -83,6 +91,10 @@ jobs:
 
           Package: *
           Pin: origin "production.repo.droidian.org"
+          Pin-Priority: -1
+
+          Package: *
+          Pin: release n=sid
           Pin-Priority: -1
           EOF
 
